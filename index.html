@@ -169,54 +169,21 @@
             z-index: 50;
         }
 
-        /* Full-Screen Intro Overlay Transitions */
+        /* Royal Intro Overlay */
         #intro-overlay {
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: radial-gradient(circle at center, #2c211b 0%, #16100d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
         }
         #intro-overlay.intro-hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
-        }
-
-        /* Keep website hidden until the intro finishes, then pop up smoothly */
-        #website-shell {
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(24px) scale(0.97);
-            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                        visibility 0.9s ease;
-        }
-        #website-shell.site-revealed {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
-        }
-
-        /* Animated Golden Envelope Stage */
-        @keyframes envelopeFlapOpen {
-            0%, 15% { transform: rotateX(0deg); }
-            42%, 100% { transform: rotateX(180deg); }
-        }
-        @keyframes cardRiseOut {
-            0%, 30% { transform: translateY(18px) scale(0.92); opacity: 0; }
-            58% { transform: translateY(-34px) scale(1.03); opacity: 1; }
-            100% { transform: translateY(-28px) scale(1.05); opacity: 1; }
-        }
-        @keyframes shimmerGlow {
-            0%, 100% { opacity: 0.45; transform: scale(0.96); }
-            50% { opacity: 1; transform: scale(1.06); }
-        }
-        .animate-flap {
-            transform-origin: top center;
-            animation: envelopeFlapOpen 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .animate-card-rise {
-            animation: cardRiseOut 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .animate-shimmer {
-            animation: shimmerGlow 2.4s ease-in-out infinite;
         }
 
         /* Custom subtle scrollbar */
@@ -231,88 +198,56 @@
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-<body class="font-sans antialiased selection:bg-kumkum-light selection:text-kumkum-dark overflow-hidden">
+            background: #C5A059;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-kumkum-light selection:text-kumkum-dark">
 
-    <!-- FULL-SCREEN ROYAL INVITATION INTRO (PLAYS BEFORE WEBSITE POPS UP) -->
-    <div id="intro-overlay" class="fixed inset-0 z-[100] bg-[radial-gradient(circle_at_center,_#3b281c_0%,_#1a110c_78%)] flex items-center justify-center overflow-hidden">
-        <!-- Animated R&R Royal Golden Envelope Stage (Visible immediately so screen is never blank) -->
-        <div id="intro-fallback-stage" class="absolute inset-0 z-10 flex flex-col items-center justify-center px-4">
-            <!-- Golden Sparkle Aura -->
-            <div class="absolute w-80 h-80 sm:w-[440px] sm:h-[440px] rounded-full bg-gold/25 blur-3xl animate-shimmer pointer-events-none"></div>
-
-            <p class="text-[11px] uppercase tracking-[0.35em] text-gold-light/90 mb-8 font-semibold">
-                ॥ શ્રી ગણેશાય નમઃ ॥ • Royal Kankotri
-            </p>
-
-            <!-- 3D Golden Envelope & Rising R&R Card -->
-            <div class="relative w-72 sm:w-96 h-48 sm:h-60 flex items-center justify-center" style="perspective: 1000px;">
-                <!-- Rising Gold Invitation Card -->
-                <div class="animate-card-rise absolute z-10 w-64 sm:w-80 py-6 px-5 rounded-2xl bg-gradient-to-br from-[#fffdf9] via-[#f7ebd8] to-[#ebd4b0] border-2 border-gold shadow-[0_20px_50px_rgba(224,142,38,0.45)] text-center">
-                    <span class="text-[10px] uppercase tracking-[0.28em] text-kumkum font-bold">Shubh Vivah</span>
-                    <div class="font-script text-4xl sm:text-5xl text-gold-dark my-1">R &amp; R</div>
-                    <p class="font-serif text-lg sm:text-xl font-bold text-charcoal">Rinkesh &amp; Riya</p>
-                    <p class="text-[11px] uppercase tracking-[0.22em] text-peacock font-semibold mt-1">26 January 2027</p>
-                </div>
-
-                <!-- Envelope Body -->
-                <div class="relative z-20 w-full h-full rounded-2xl bg-gradient-to-br from-[#cfa97e] via-[#b88c5d] to-[#986d42] border border-gold-light/60 shadow-2xl overflow-hidden flex items-center justify-center">
-                    <div class="w-16 h-16 rounded-full bg-ivory/95 border-2 border-gold flex items-center justify-center shadow-md">
-                        <span class="font-script text-2xl text-kumkum font-bold">R&amp;R</span>
-                    </div>
-                </div>
-
-                <!-- Top Envelope Flap -->
-                <div class="animate-flap absolute top-0 left-0 right-0 h-28 sm:h-36 z-30 pointer-events-none">
-                    <svg viewBox="0 0 400 160" class="w-full h-full drop-shadow-lg" preserveAspectRatio="none">
-                        <polygon points="0,0 400,0 200,150" fill="#c49a6c" stroke="#e8d5b5" stroke-width="2"/>
-                    </svg>
+    <!-- ROYAL ENVELOPE VIDEO INTRO OVERLAY -->
+    <div id="intro-overlay">
+        <!-- Fallback Royal R&R Envelope Card shown immediately while video buffers or if sandbox blocks local MP4 -->
+        <div id="intro-fallback-stage" class="flex flex-col items-center justify-center text-center px-6 max-w-md">
+            <div class="relative w-64 h-44 sm:w-80 sm:h-52 rounded-2xl bg-gradient-to-br from-[#d8b48a] via-[#c49a6c] to-[#9e764a] shadow-[0_25px_60px_rgba(0,0,0,0.65)] border border-gold-light/60 flex items-center justify-center mb-6 overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,236,179,0.35)_0%,transparent_70%)] animate-pulse"></div>
+                <div class="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-ivory/95 border-2 border-gold shadow-lg flex flex-col items-center justify-center">
+                    <span class="font-script text-4xl sm:text-5xl text-gold-dark leading-none">R<span class="text-kumkum text-2xl">&amp;</span>R</span>
+                    <span class="text-[9px] uppercase tracking-[0.25em] text-charcoal/75 mt-1">26 • 01 • 2027</span>
                 </div>
             </div>
-
-            <p class="mt-12 text-xs uppercase tracking-[0.28em] text-gold-light/85 animate-pulse">
-                Opening Royal Invitation...
-            </p>
+            <p class="text-xs uppercase tracking-[0.35em] text-gold-light/90 mb-2">॥ શ્રી ગણેશાય નમઃ ॥</p>
+            <h2 class="font-script text-4xl sm:text-5xl text-ivory mb-2">Rinkesh &amp; Riya</h2>
+            <p class="font-serif italic text-base text-gold-light/85">Opening your royal wedding invitation...</p>
         </div>
 
-        <!-- Uploaded Envelope Intro Video (Revealed over stage automatically once frames play) -->
+        <!-- Actual Intro Video (Rinkesh bhai.mp4) -->
         <video id="intro-video"
-               class="hidden relative z-20 w-full h-full object-cover"
-               muted
+               src="Rinkesh bhai.mp4"
                playsinline
-               preload="auto">
-            <source src="Rinkesh bhai.mp4" type="video/mp4">
+               autoplay
+               muted
+               preload="auto"
+               class="hidden absolute inset-0 w-full h-full object-cover">
         </video>
 
-        <!-- Subtle Vignette -->
-        <div class="absolute inset-0 z-25 pointer-events-none bg-gradient-to-t from-black/50 via-transparent to-black/20"></div>
-
-        <!-- Bottom Controls: Load MP4 (if needed), Unmute, & Enter Kankotri -->
-        <div class="absolute bottom-6 right-6 z-40 flex flex-wrap items-center justify-end gap-2.5">
-            <label for="intro-video-upload"
-                   class="px-3.5 py-2.5 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-gold/50 text-gold-light text-[11px] uppercase tracking-[0.18em] font-medium transition-all cursor-pointer flex items-center gap-2 shadow-lg">
-                <i class="fa-solid fa-film"></i>
-                <span>Load Video</span>
-            </label>
-            <input type="file" id="intro-video-upload" accept="video/mp4,video/*" class="hidden">
-
+        <!-- Bottom Controls: Sound & Enter Website -->
+        <div class="fixed bottom-6 right-6 z-[110] flex items-center gap-3">
             <button id="intro-sound-btn"
                     type="button"
-                    aria-label="Toggle intro audio"
-                    class="hidden px-4 py-2.5 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-gold/60 text-ivory text-xs uppercase tracking-[0.2em] font-medium transition-all cursor-pointer flex items-center gap-2 shadow-lg">
+                    class="hidden items-center gap-2 px-4 py-2.5 rounded-full bg-black/55 backdrop-blur-md border border-gold/60 text-ivory text-xs uppercase tracking-widest hover:bg-gold/30 transition-all cursor-pointer">
                 <i id="intro-sound-icon" class="fa-solid fa-volume-xmark text-gold-light"></i>
                 <span id="intro-sound-text">Unmute</span>
             </button>
-
-            <button id="skip-intro-btn"
+            <button id="enter-site-btn"
                     type="button"
-                    class="px-5 py-2.5 rounded-full bg-ivory/95 hover:bg-white text-charcoal border border-gold text-xs uppercase tracking-[0.22em] font-semibold transition-all cursor-pointer flex items-center gap-2 shadow-lg">
-                <span>Enter Kankotri</span>
-                <i class="fa-solid fa-arrow-right text-kumkum"></i>
+                    class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-kumkum text-white border border-gold shadow-xl text-xs uppercase tracking-[0.2em] font-semibold hover:bg-kumkum-dark transition-all cursor-pointer">
+                <span>Open Kankotri</span>
+                <i class="fa-solid fa-arrow-right"></i>
             </button>
         </div>
     </div>
 
-    <!-- MAIN WEDDING WEBSITE (POPS UP AFTER VIDEO FINISHES) -->
+    <!-- MAIN WEDDING WEBSITE -->
     <div id="website-shell">
         <!-- Floating Petal Canvas -->
         <canvas id="petal-canvas"></canvas>
@@ -352,67 +287,92 @@
         </header>
 
         <!-- HERO SECTION & COUNTDOWN TIMER -->
-                <path d="M96 15C90 10 83 12 81 18C87 19 93 18 96 15Z" fill="#1B5E6E"/>
-                <path d="M124 15C130 10 137 12 139 18C133 19 127 18 124 15Z" fill="#1B5E6E"/>
-                <circle cx="70" cy="22" r="3" fill="#E08E26"/>
-                <circle cx="150" cy="22" r="3" fill="#E08E26"/>
-            </svg>
-        </div>
-
-        <p class="relative z-10 text-xs sm:text-sm uppercase tracking-[0.35em] text-peacock font-semibold mb-2">
-            Shubh Lagna • Royal Gujarati Wedding
-        </p>
-
-        <!-- Main Couple Names -->
-        <h1 class="relative z-10 font-script text-6xl sm:text-8xl md:text-9xl text-charcoal leading-tight my-1 drop-shadow-[0_2px_12px_rgba(252,249,245,0.98)]">
-            Rinkesh <span class="text-kumkum font-serif italic text-4xl sm:text-6xl mx-1 sm:mx-3">&amp;</span> Riya
-        </h1>
-
-        <p class="relative z-10 font-serif italic text-xl sm:text-2xl text-charcoal/90 max-w-2xl mx-auto mt-2 mb-6 drop-shadow-[0_1px_6px_rgba(252,249,245,0.98)]">
-            With the divine blessings of Lord Ganesha &amp; our beloved elders, we cordially invite you to grace our sacred union
-        </p>
-
-        <!-- Wedding Date Ribbon -->
-        <div class="relative z-10 inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-6 sm:px-10 py-3.5 rounded-full bg-white/95 backdrop-blur-sm border-2 border-gold/60 shadow-md mb-12">
-            <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-kumkum font-bold">Tuesday</span>
-            <span class="w-2 h-2 rounded-full bg-marigold"></span>
-            <span class="font-serif text-xl sm:text-2xl font-bold text-charcoal tracking-wide">January 26, 2027</span>
-            <span class="w-2 h-2 rounded-full bg-marigold"></span>
-            <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-peacock font-bold">Baarat to Maliadhara • 8:00 PM</span>
-        </div>
-
-        <!-- LIVE COUNTDOWN TIMER -->
-        <div class="relative z-10 w-full max-w-3xl mx-auto">
-            <p class="text-[11px] uppercase tracking-[0.3em] text-kumkum-dark/80 mb-4 font-semibold">
-                Counting down to the auspicious Lagna Muhurat
-            </p>
-            <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 px-2">
-                <!-- Days -->
-                <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-md border-2 border-gold/45 flex flex-col items-center justify-center">
-                    <span id="cd-days" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-kumkum tabular-nums">00</span>
-                    <span class="text-[11px] uppercase tracking-[0.25em] text-charcoal/75 mt-2 font-semibold">Days</span>
-                </div>
-                <!-- Hours -->
-                <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-md border-2 border-gold/45 flex flex-col items-center justify-center">
-                    <span id="cd-hours" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-gold-dark tabular-nums">00</span>
-                    <span class="text-[11px] uppercase tracking-[0.25em] text-charcoal/75 mt-2 font-semibold">Hours</span>
-                </div>
-                <!-- Minutes -->
-                <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-md border-2 border-gold/45 flex flex-col items-center justify-center">
-                    <span id="cd-minutes" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-peacock tabular-nums">00</span>
-                    <span class="text-[11px] uppercase tracking-[0.25em] text-charcoal/75 mt-2 font-semibold">Minutes</span>
-                </div>
-                <!-- Seconds -->
-                <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-md border-2 border-gold/45 flex flex-col items-center justify-center">
-                    <span id="cd-seconds" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-marigold-dark tabular-nums">00</span>
-                    <span class="text-[11px] uppercase tracking-[0.25em] text-charcoal/75 mt-2 font-semibold">Seconds</span>
-                </div>
+        <section id="home" class="relative min-h-[92vh] flex flex-col items-center justify-center text-center px-4 pt-44 pb-20 sm:pt-56 sm:pb-28 overflow-hidden">
+            <!-- 1. EMBROIDERED BANDHANWAR TORAN DRAPED ACROSS TOP -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[135%] sm:w-[105%] max-w-6xl z-0 pointer-events-none overflow-hidden mask-fade-edges">
+                <img src="Gemini_Generated_Image_olmyd7olmyd7olmy (2)_3.png"
+                     data-artwork="toran"
+                     alt=""
+                     aria-hidden="true"
+                     class="w-full h-auto object-cover object-bottom -mt-[19%] sm:-mt-[18%] blend-artwork opacity-95">
             </div>
-            <p id="wedding-live-banner" class="hidden mt-6 font-serif italic text-2xl text-kumkum font-semibold">
-                ✨ Shubh Vivah! Celebrate the Royal Union of Rinkesh &amp; Riya! ✨
+
+            <!-- 2. CARVED WOODEN HAVELI DOORWAY BLENDED IN BACKGROUND -->
+            <img src="Gemini_Generated_Image_olmyd7olmyd7olmy_3.png"
+                 data-artwork="doorway"
+                 alt=""
+                 aria-hidden="true"
+                 class="blend-artwork mask-radial-soft absolute left-1/2 -translate-x-1/2 top-36 sm:top-44 w-[500px] sm:w-[680px] md:w-[780px] max-w-none h-auto opacity-[0.18] sm:opacity-[0.22] z-0">
+
+            <!-- Auspicious Gujarati Invocation -->
+            <div class="relative z-10 mb-3 flex flex-col items-center gap-2">
+                <span class="text-sm sm:text-base font-semibold tracking-[0.25em] text-kumkum">
+                    ॥ શ્રી ગણેશાય નમઃ ॥
+                </span>
+                <svg class="w-40 sm:w-48 h-8 text-gold" viewBox="0 0 220 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 18H82M138 18H210" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M110 4C114 11 122 14 126 18C122 22 114 25 110 32C106 25 98 22 94 18C98 14 106 11 110 4Z" fill="#A62639" stroke="#C5A059" stroke-width="1.2"/>
+                    <path d="M96 15C90 10 83 12 81 18C87 19 93 18 96 15Z" fill="#1B5E6E"/>
+                    <path d="M124 15C130 10 137 12 139 18C133 19 127 18 124 15Z" fill="#1B5E6E"/>
+                    <circle cx="70" cy="22" r="3" fill="#E08E26"/>
+                    <circle cx="150" cy="22" r="3" fill="#E08E26"/>
+                </svg>
+            </div>
+
+            <p class="relative z-10 text-xs sm:text-sm uppercase tracking-[0.35em] text-peacock font-semibold mb-2">
+                Shubh Lagna • Royal Gujarati Wedding
             </p>
-        </div>
-    </section>
+
+            <!-- Main Couple Names -->
+            <h1 class="relative z-10 font-script text-6xl sm:text-8xl md:text-9xl text-charcoal leading-tight my-1 drop-shadow-[0_2px_12px_rgba(252,249,245,0.98)]">
+                Rinkesh <span class="text-kumkum font-serif italic text-4xl sm:text-6xl mx-1 sm:mx-3">&amp;</span> Riya
+            </h1>
+
+            <p class="relative z-10 font-serif italic text-xl sm:text-2xl text-charcoal/90 max-w-2xl mx-auto mt-2 mb-6 drop-shadow-[0_1px_6px_rgba(252,249,245,0.98)]">
+                With the divine blessings of Lord Ganesha &amp; our beloved elders, we cordially invite you to grace our sacred union
+            </p>
+
+            <!-- Wedding Date Ribbon -->
+            <div class="relative z-10 inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-6 sm:px-10 py-3.5 rounded-full bg-white/95 backdrop-blur-sm border-2 border-gold/60 shadow-md mb-12">
+                <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-kumkum font-bold">Tuesday</span>
+                <span class="w-2 h-2 rounded-full bg-marigold"></span>
+                <span class="font-serif text-xl sm:text-2xl font-bold text-charcoal tracking-wide">January 26, 2027</span>
+                <span class="w-2 h-2 rounded-full bg-marigold"></span>
+                <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-peacock font-bold">Baarat to Maliadhara • 8:00 PM</span>
+            </div>
+
+            <!-- LIVE COUNTDOWN TIMER -->
+            <div class="relative z-10 w-full max-w-3xl mx-auto">
+                <p class="text-[11px] uppercase tracking-[0.3em] text-kumkum-dark/80 mb-4 font-semibold">
+                    Counting down to the auspicious Lagna Muhurat
+                </p>
+                <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 px-2">
+                    <!-- Days -->
+                    <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-md border-2 border-gold/45 flex flex-col items-center justify-center">
+                        <span id="cd-days" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-kumkum tabular-nums">00</span>
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-charcoal/75 mt-2 font-semibold">Days</span>
+                    </div>
+                    <!-- Hours -->
+                    <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-md border-2 border-gold/45 flex flex-col items-center justify-center">
+                        <span id="cd-hours" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-gold-dark tabular-nums">00</span>
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-charcoal/75 mt-2 font-semibold">Hours</span>
+                    </div>
+                    <!-- Minutes -->
+                    <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-md border-2 border-gold/45 flex flex-col items-center justify-center">
+                        <span id="cd-minutes" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-peacock tabular-nums">00</span>
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-charcoal/75 mt-2 font-semibold">Minutes</span>
+                    </div>
+                    <!-- Seconds -->
+                    <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-md border-2 border-gold/45 flex flex-col items-center justify-center">
+                        <span id="cd-seconds" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-marigold-dark tabular-nums">00</span>
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-charcoal/75 mt-2 font-semibold">Seconds</span>
+                    </div>
+                </div>
+                <p id="wedding-live-banner" class="hidden mt-6 font-serif italic text-2xl text-kumkum font-semibold">
+                    ✨ Shubh Vivah! Celebrate the Royal Union of Rinkesh &amp; Riya! ✨
+                </p>
+            </div>
+        </section>
 
     <!-- Royal Kutchi Patola Divider -->
     <div class="gujarati-royal-border"></div>
@@ -885,42 +845,6 @@
         }
 
         /**
-         * 4. INTERACTIVE PHOTO FRAME UPLOAD
-         */
-        function previewFrameImage(event, imgElementId, personName) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                document.getElementById(imgElementId).src = e.target.result;
-                showToast(`${personName}'s portrait updated!`);
-            };
-            reader.readAsDataURL(file);
-        }
-
-        /**
-         * 4. INTERACTIVE PHOTO FRAME UPLOAD (With Permanent Storage)
-         */
-        function previewFrameImage(event, imgElementId, personName) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const dataUrl = e.target.result;
-                document.getElementById(imgElementId).src = dataUrl;
-                try {
-                    localStorage.setItem(`rr_portrait_${imgElementId}`, dataUrl);
-                } catch (err) {
-                    // Storage quota fallback if image is very large
-                }
-                showToast(`${personName}'s portrait saved permanently!`);
-            };
-            reader.readAsDataURL(file);
-        }
-
-        /**
          * 4. INTERACTIVE PHOTO FRAME UPLOAD (With Permanent IndexedDB + localStorage)
          */
         function previewFrameImage(event, imgElementId, personName) {
@@ -1089,120 +1013,98 @@
         // Restore saved artwork immediately on DOM ready and window load
         document.addEventListener('DOMContentLoaded', restoreSavedMedia);
 
+        // Start countdown and falling petals immediately
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                updateCountdown();
+                setInterval(updateCountdown, 1000);
+                animatePetals();
+            });
+        } else {
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            animatePetals();
+        }
+
         /**
-         * 6. FULL-SCREEN ROYAL VIDEO INTRO CONTROLLER
-         * Shows the animated R&R envelope immediately so the screen is never blank,
-         * swaps seamlessly to Rinkesh bhai.mp4 once video frames start playing,
-         * and pops up the main wedding website smoothly when finished.
+         * 6. ROYAL INTRO VIDEO CONTROLLER (Guaranteed Never-Stuck Reveal)
          */
-        async function initVideoIntro() {
+        (function initIntroVideo() {
             const overlay = document.getElementById('intro-overlay');
-            const websiteShell = document.getElementById('website-shell');
             const video = document.getElementById('intro-video');
             const fallbackStage = document.getElementById('intro-fallback-stage');
-            const videoUpload = document.getElementById('intro-video-upload');
-            const skipBtn = document.getElementById('skip-intro-btn');
             const soundBtn = document.getElementById('intro-sound-btn');
             const soundIcon = document.getElementById('intro-sound-icon');
             const soundText = document.getElementById('intro-sound-text');
+            const enterBtn = document.getElementById('enter-site-btn');
 
             if (!overlay) return;
 
             let dismissed = false;
-            let activeTimer = null;
-
-            const revealWebsite = () => {
+            function closeIntro() {
                 if (dismissed) return;
                 dismissed = true;
-                clearTimeout(activeTimer);
-                document.body.classList.remove('overflow-hidden');
                 overlay.classList.add('intro-hidden');
-                if (websiteShell) {
-                    websiteShell.classList.add('site-revealed');
-                }
                 setTimeout(() => {
                     if (video) {
-                        try { video.pause(); } catch (e) {}
+                        video.pause();
+                        video.removeAttribute('src');
                     }
-                }, 900);
-            };
+                    overlay.style.display = 'none';
+                }, 850);
+            }
 
-            const showVideoLayer = () => {
-                if (!video) return;
-                video.classList.remove('hidden');
-                if (fallbackStage) fallbackStage.classList.add('hidden');
-                if (soundBtn) soundBtn.classList.remove('hidden');
-            };
+            if (enterBtn) {
+                enterBtn.addEventListener('click', closeIntro);
+            }
 
-            // Default timer for the animated R&R envelope intro (5.2 seconds)
-            activeTimer = setTimeout(revealWebsite, 5200);
-
-            if (skipBtn) {
-                skipBtn.addEventListener('click', revealWebsite);
+            if (soundBtn && video) {
+                soundBtn.addEventListener('click', () => {
+                    video.muted = !video.muted;
+                    if (video.muted) {
+                        soundIcon.className = 'fa-solid fa-volume-xmark text-gold-light';
+                        soundText.textContent = 'Unmute';
+                    } else {
+                        soundIcon.className = 'fa-solid fa-volume-high text-gold-light';
+                        soundText.textContent = 'Mute';
+                    }
+                });
             }
 
             if (video) {
-                // Check if a saved intro video exists in IndexedDB
-                const savedVideoUrl = await getPermanentMedia('intro_video');
-                if (savedVideoUrl) {
-                    video.src = savedVideoUrl;
-                }
-
-                // Only hide the golden envelope stage once the MP4 actually starts playing frames
-                video.addEventListener('playing', () => {
-                    showVideoLayer();
-                    const dur = isFinite(video.duration) && video.duration > 0 ? (video.duration * 1000) + 400 : 10400;
-                    clearTimeout(activeTimer);
-                    activeTimer = setTimeout(revealWebsite, dur);
+                // Reveal video element only once actual frames are ready
+                video.addEventListener('loadeddata', () => {
+                    if (dismissed) return;
+                    video.classList.remove('hidden');
+                    if (fallbackStage) fallbackStage.classList.add('hidden');
+                    if (soundBtn) {
+                        soundBtn.classList.remove('hidden');
+                        soundBtn.classList.add('flex');
+                    }
+                    video.play().catch(() => {
+                        // Autoplay blocked -> show fallback & auto-enter
+                        video.classList.add('hidden');
+                        if (fallbackStage) fallbackStage.classList.remove('hidden');
+                    });
                 });
 
-                // Pop up the website the instant the video finishes playing
-                video.addEventListener('ended', revealWebsite);
-
-                // Allow selecting and saving the MP4 permanently if running in an isolated preview
-                if (videoUpload) {
-                    videoUpload.addEventListener('change', (e) => {
-                        const file = e.target.files && e.target.files[0];
-                        if (!file) return;
-                        clearTimeout(activeTimer);
-                        const objectUrl = URL.createObjectURL(file);
-                        video.src = objectUrl;
-                        video.load();
-                        video.play().catch(() => {});
-
-                        const reader = new FileReader();
-                        reader.onload = (ev) => savePermanentMedia('intro_video', ev.target.result);
-                        reader.readAsDataURL(file);
-                    });
-                }
-
-                if (soundBtn) {
-                    soundBtn.addEventListener('click', () => {
-                        video.muted = !video.muted;
-                        if (video.muted) {
-                            soundIcon.className = 'fa-solid fa-volume-xmark text-gold-light';
-                            soundText.textContent = 'Unmute';
-                        } else {
-                            soundIcon.className = 'fa-solid fa-volume-high text-gold-light';
-                            soundText.textContent = 'Mute';
-                            video.play().catch(() => {});
-                        }
-                    });
-                }
-
-                video.play().catch(() => {
-                    // Keeps the animated R&R envelope visible and auto-reveals website at 5.2s
+                video.addEventListener('ended', closeIntro);
+                video.addEventListener('error', () => {
+                    // If video file is unavailable in sandbox, show fallback envelope for 3.2s then reveal website
+                    setTimeout(closeIntro, 3200);
                 });
             }
-        }
 
-        window.onload = function () {
-            initVideoIntro();
-            restoreSavedMedia();
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-            animatePetals();
-        };
+            // Safety timer: if video hasn't started within 3.5s, reveal website cleanly
+            setTimeout(() => {
+                if (!dismissed && video && video.paused) {
+                    closeIntro();
+                }
+            }, 3500);
+
+            // Hard maximum cap (11s) so the website is always guaranteed to appear
+            setTimeout(closeIntro, 11000);
+        })();
     </script>
 </body>
 </html>
